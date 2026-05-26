@@ -1,0 +1,60 @@
+services:
+  postgres:
+    networks:
+      - shared-net
+    image: postgres:alpine
+    ports:
+      - 5433:5432
+    restart: always
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 1s
+      timeout: 5s
+      retries: 3
+
+  auralifting-migrator:
+    networks:
+      - shared-net
+    image: migrate/migrate
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./migrations:/migrations
+    command:
+      [
+        "-path",
+        "/migrations/",
+        "-database",
+        "postgres://${DB_USER}:${DB_PASSWORD}@postgres:5432/${DB_NAME}?sslmode=disable",
+        "up",
+      ]
+
+  server:
+    build: .
+    ports:
+      - "1357:1357"
+    volumes:
+      - ./config:/app/config
+      - ./storage:/app/storage
+    env_file:
+      - .env
+    environment:
+      - PGSSLMODE=disable
+    networks:
+      - shared-net
+    depends_on:
+      auralifting-migrator:
+        condition: service_completed_successfully
+
+networks:
+  shared-net:
+    external: true

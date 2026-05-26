@@ -1,0 +1,13 @@
+version: '3'
+
+tasks:
+  build:
+    desc: 'Build main.go'
+    cmds:
+      - go build -o bin/server cmd/server/main.go
+  compose:
+      desc: 'docker-compose'
+      cmds:
+        - docker-compose down -v
+        - docker-compose up -d --build
+        - docker-compose logs -f

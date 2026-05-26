@@ -1,0 +1,6 @@
+env: "local" # local, dev, prod
+app_id: 1
+postgres:
+  port: 5432
+  host: 'postgres'
+  reaper_delay: 3h
