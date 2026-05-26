@@ -1,0 +1,13 @@
+$color-primary: #e4cf83;
+$color-text-light: #eeeeee;
+$color-text-dark: #aaaaaa;
+
+$icon: rgba(255, 255, 255, 0.7);
+:root {
+  --color-icon: #{$icon};
+}
+
+$success: #10b981;
+$warning: #f59e0b;
+$error: #ef4444;
+$info: #3b82f6;

@@ -1,0 +1,13 @@
+@use "@styles/variables";
+@use "@styles/mixins";
+.button {
+  flex-shrink: 0;
+  width: fit-content;
+  border-radius: 30px;
+  padding: 0 30px;
+  height: 50px;
+  font-size: 18px;
+  font-weight: 400;
+  @include mixins.liquid-glass;
+  color: variables.$color-text-light;
+}

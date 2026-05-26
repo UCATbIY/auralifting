@@ -1,0 +1,18 @@
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@mixin liquid-glass {
+  background: linear-gradient(
+    rgba(200, 200, 200, 0.3),
+    rgba(100, 100, 100, 0.25) 5%,
+    rgb(50, 50, 50, 0.4),
+    rgba(100, 100, 100, 0.25) 95%,
+    rgba(200, 200, 200, 0.3)
+  );
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(200, 200, 200, 0.2);
+  box-shadow: 0 0 2px rgba(255, 255, 255, 0.5);
+}

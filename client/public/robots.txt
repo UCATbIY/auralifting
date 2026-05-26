@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /login/
+Disallow: /register/
+Disallow: /search/
+Disallow: /api/
+
+Allow: /*.js$
+Allow: /*.css$

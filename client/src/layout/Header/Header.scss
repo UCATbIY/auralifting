@@ -1,0 +1,42 @@
+@use "@styles/variables";
+@use "@styles/mixins";
+
+.header {
+  @include mixins.flex-center;
+  @include mixins.liquid-glass;
+  width: calc(100vw - 10px);
+  margin-inline: 5px;
+  font-size: 18px;
+  gap: 10px;
+  top: 5px;
+  height: 60px;
+  padding-inline: 20px;
+  border-radius: 50px;
+  z-index: 1000;
+  position: fixed;
+  &-page {
+    margin-right: auto;
+    color: variables.$color-text-light;
+  }
+  &-balance {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50px;
+    padding: 5px;
+    gap: 5px;
+    background-color: rgba(150, 150, 150, 0.3);
+  }
+  &-currency {
+    height: 20px;
+    width: auto;
+    object-fit: contain;
+    background-color: #000;
+    border-radius: 50%;
+    padding: 2px;
+    border: 1px solid variables.$color-primary;
+  }
+  &-quantity {
+    color: variables.$color-text-light;
+  }
+}

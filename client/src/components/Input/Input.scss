@@ -1,0 +1,21 @@
+@use "@styles/variables";
+@use "@styles/mixins";
+.input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  @include mixins.liquid-glass;
+  color: variables.$color-text-dark;
+  font-size: 1rem;
+  &[type="number"] {
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      appearance: none;
+      margin: 0;
+    }
+    appearance: textfield;
+  }
+  &::placeholder {
+    color: variables.$color-text-dark;
+  }
+}

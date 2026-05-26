@@ -1,0 +1,49 @@
+@use "@styles/variables";
+@use "@styles/mixins";
+.activity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  border-radius: 15px;
+  padding: 15px;
+  @include mixins.liquid-glass;
+
+  &-title {
+    color: variables.$color-text-light;
+    font-weight: 400;
+    margin-right: auto;
+    font-size: 1rem;
+  }
+
+  &-list {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    height: 25px;
+  }
+
+  &-item {
+    width: 35px;
+    height: 35px;
+    text-align: center;
+    line-height: 30px;
+    border-radius: 50%;
+    font-size: 16px;
+    color: variables.$color-text-dark;
+
+    &--active {
+      border: 2px solid variables.$color-primary;
+      color: variables.$color-primary;
+    }
+
+    &--inactive {
+      border: 2px solid variables.$color-text-dark;
+      color: variables.$color-text-dark;
+    }
+  }
+}

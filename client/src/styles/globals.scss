@@ -1,0 +1,76 @@
+@use "./_normalize";
+@use "./_variables";
+@use "./_mixins";
+@use "./_fonts";
+@use "./_animations";
+@use "./_responsive";
+
+body {
+  overflow: hidden;
+  height: 100dvh;
+  font-family: Montserrat-Regular;
+  background-image: url("../assets/images/bg.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  scroll-behavior: smooth;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+}
+.section {
+  height: 100%;
+  width: calc(100% - 2px);
+  margin-inline: 1px;
+  position: fixed;
+  overflow-y: scroll;
+  padding: 80px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  .title {
+    color: variables.$color-primary;
+    font-size: 1.3rem;
+    text-align: center;
+    font-weight: 600;
+  }
+  .subtitle {
+    color: variables.$color-text-light;
+    font-size: 1.1rem;
+    text-align: center;
+    font-weight: 400;
+  }
+}
+.header-flip {
+  animation: headerFlip 0.5s ease;
+}
+.tab-transition-enter-active {
+  transition: transform 0.5s cubic-bezier(0.175, 0.92, 0.065, 1);
+}
+
+.tab-transition-exit-active {
+  transition: transform 0.5s cubic-bezier(0.175, 0.92, 0.065, 1);
+}
+
+.tab-transition-enter-right {
+  transform: translateX(100%);
+}
+
+.tab-transition-enter-left {
+  transform: translateX(-100%);
+}
+.tab-transition-exit-active.tab-transition-exit-right {
+  transform: translateX(100%);
+}
+
+.tab-transition-exit-active.tab-transition-exit-left {
+  transform: translateX(-100%);
+}

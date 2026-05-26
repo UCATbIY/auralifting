@@ -1,0 +1,9 @@
+services:
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: auralifting-client
+    ports:
+      - "3000:80"
+    restart: unless-stopped

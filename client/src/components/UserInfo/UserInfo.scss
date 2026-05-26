@@ -1,0 +1,41 @@
+@use "@styles/variables";
+@use "@styles/mixins";
+.user {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  border-radius: 15px;
+  padding: 15px;
+  gap: 15px;
+  @include mixins.liquid-glass;
+  &-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    color: variables.$color-text-light;
+    text-shadow: 0 0 1px black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    font-weight: 600;
+    @include mixins.liquid-glass;
+    border: 1px solid variables.$color-primary;
+    background-color: #e4cf8341;
+  }
+  &-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  &-name {
+    color: variables.$color-text-light;
+    font-size: 1.2rem;
+  }
+  &-mail {
+    color: variables.$color-text-dark;
+    font-size: 1.05rem;
+  }
+}
